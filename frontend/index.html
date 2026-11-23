@@ -91,6 +91,71 @@
 </div>
 
 <div id="app-content" style="display: none;">
+    
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <div class="sidebar-brand">
+            <span>🧠</span>
+            <strong>AnatomyMate.ai</strong>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-navigation" aria-label="Main navigation">
+            <button class="sidebar-item active" type="button" data-page="chat">
+                <span>💬</span> Chat
+            </button>
+
+            <button class="sidebar-item" type="button" data-page="recent">
+                <span>🕘</span> Recent Chats
+            </button>
+
+            <button class="sidebar-item" type="button" data-page="quiz">
+                <span>📝</span> Anatomy Quiz
+            </button>
+
+            <button class="sidebar-item" type="button" data-page="me">
+                <span>👤</span> My Account
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="sidebar-logout-button" class="sidebar-item" type="button">
+                <span>🚪</span> Log Out
+            </button>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button"
+                aria-label="Toggle sidebar" aria-expanded="true">
+            ☰
+        </button>
+        <div id="page-content">
+
+    <!-- Main App Navigation -->
+    <nav class="app-navigation" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-page="chat">
+            <span class="nav-icon">💬</span>
+            <span>Chat</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="recent">
+            <span class="nav-icon">🕘</span>
+            <span>Recent Chats</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="quiz">
+            <span class="nav-icon">📝</span>
+            <span>Anatomy Quiz</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="me">
+            <span class="nav-icon">👤</span>
+            <span>Me</span>
+        </button>
+    </nav>
+    
     <div class="app">
 
     <!-- Header -->
@@ -213,6 +278,8 @@
 
     <!-- Chat -->
     <main class="chat-container">
+        
+    
 
         <div class="chat-header">
 
@@ -224,7 +291,6 @@
             </div>
 
         </div>
-
 
         <div id="chat-messages">
 
@@ -258,6 +324,7 @@
             placeholder="Ask me anything about human anatomy..."
         >
         <button type="submit">Send</button>
+        <button type="button" id="new-chat-button">＋ New Chat</button>
     </form>
 </div>
         
@@ -297,7 +364,7 @@
             <span class="suggestion-arrow">↗</span>
         </button>
 
-        <button class="suggestion suggestion-purple" type="button">
+        <button id="start-quiz" class="suggestion suggestion-purple" type="button">
             <span class="suggestion-icon">📝</span>
             <span class="suggestion-copy">
                 <strong>10 anatomy MCQs</strong>
@@ -306,10 +373,125 @@
             <span class="suggestion-arrow">↗</span>
         </button>
     </div>
-</section>
+</section>   
 
     </main>
 
+    <!-- Recent Chats Page -->
+<section id="recent-chats-page" class="recent-chats-page" style="display: none;">
+
+    <!-- Recent Chats -->
+    <section class="conversation-history">
+        <button
+            id="toggle-conversations-button"
+            class="recent-chats-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="conversation-list-panel"
+        >
+            <span>🕘 Recent Chats</span>
+            <span id="conversations-chevron">▾</span>
+        </button>
+
+        <div id="conversation-list-panel" hidden>
+            <div class="conversation-history-header">
+                <h3>Your Conversations</h3>
+                <button id="refresh-conversations-button" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <p id="conversations-status" role="status" aria-live="polite">
+                Your saved chats will appear here.
+            </p>
+
+            <div id="conversation-list"></div>
+        </div>
+    </section>
+
+    </section>
+    
+    <!-- Anatomy Quiz Page -->
+        <section id="quiz-container" class="quiz-container" style="display: none;">
+            <div class="quiz-header">
+                <h2>📝 Anatomy Quiz</h2>
+                <p>Test your Human Anatomy knowledge.</p>
+            </div>
+
+            <div class="quiz-progress" id="quiz-progress">
+                Question 0 of 10
+            </div>
+
+            <div class="quiz-score" id="quiz-score">
+                Score: 0
+            </div>
+
+            <div class="quiz-question" id="quiz-question">
+                Your question will appear here.
+            </div>
+
+            <div class="quiz-options" id="quiz-options"></div>
+
+            <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+
+            <button id="next-question" type="button" style="display: none;">
+                Next Question
+            </button>
+        </section>
+    
+    <!-- Me / Account Page -->
+        <section id="me-page" class="me-page" style="display: none;">
+            <div class="me-header">
+                <h2>👤 My Account</h2>
+                <p>Manage your AnatomyMate account.</p>
+            </div>
+
+            <div class="me-card">
+                <h3>My Profile</h3>
+                <p><strong>Name:</strong> <span id="profile-name">Student</span></p>
+                <p><strong>Email:</strong> <span id="profile-email">Not available</span></p>
+            </div>
+
+            <div class="me-card">
+                <h3>Change Password</h3>
+                <form id="change-password-form">
+                    <label for="current-password">Current password</label>
+                    <input
+                        id="current-password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <label for="new-password">New password</label>
+                    <input
+                        id="new-password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <label for="confirm-password">Confirm new password</label>
+                    <input
+                        id="confirm-password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="submit">Update Password</button>
+                    <p id="password-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="me-card">
+                <h3>Session</h3>
+                <p>Sign out of your AnatomyMate account on this device.</p>
+                <button id="me-logout-button" type="button">Log Out</button>
+            </div>
+        </section>
 
     <!-- Footer -->
     <footer class="footer">
@@ -319,8 +501,23 @@
     </footer>
 
 </div>
+        </div>
+    </div>
+</div>
 
 <script src="script.js"></script>
+
+<!-- WhatsApp Support Button -->
+<a
+    href="https://wa.me/2347040117678?text=Hello%20AnatomyMate%20Support%2C%20I%20need%20help%20with%20the%20app."
+    class="whatsapp-support"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contact AnatomyMate support on WhatsApp"
+>
+    <span aria-hidden="true">💬</span>
+    <span>WhatsApp Support</span>
+</a>
 
 </body>
 </html>
