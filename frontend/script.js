@@ -1060,3 +1060,12 @@ if (changePasswordForm) {
         }
     });
 }
+
+// Register AnatomyMate service worker
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(() => console.log("AnatomyMate app is ready"))
+            .catch((error) => console.error("Service worker error:", error));
+    });
+}
